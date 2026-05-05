@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2 — 3-Tier GKE App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem; }
+    h1 { color: #38bdf8; margin-bottom: 0.25rem; font-size: 1.8rem; }
+    p.sub { color: #64748b; margin-bottom: 2rem; font-size: 0.9rem; }
+    .card { background: #1e293b; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    input { flex: 1; min-width: 180px; padding: 0.6rem 1rem; border: 1px solid #334155; border-radius: 6px; background: #0f172a; color: #e2e8f0; font-size: 0.95rem; }
+    button { padding: 0.6rem 1.4rem; border: none; border-radius: 6px; background: #0284c7; color: #fff; cursor: pointer; font-size: 0.95rem; }
+    button:hover { background: #0369a1; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { text-align: left; color: #64748b; border-bottom: 1px solid #334155; padding: 0.5rem 0.75rem; }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+<h1>3-Tier App on GKE</h1>
+<p class="sub">Frontend (Nginx) → Backend (FastAPI) → PostgreSQL</p>
+
+<div class="card">
+  <h3>Add Item</h3>
+  <div class="form-row">
+    <input id="name" placeholder="Name" />
+    <input id="desc" placeholder="Description" />
+    <button onclick="addItem()">Add</button>
+  </div>
+  <p id="status"></p>
+</div>
+
+<div class="card">
+  <h3>Items</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Created</th><th></th></tr></thead>
+    <tbody id="items-body"></tbody>
+  </table>
+</div>
+
+<script>
+  const API = '/api';
+  async function loadItems() {
+    const res = await fetch(`${API}/items`);
+    const items = await res.json();
+    const body = document.getElementById('items-body');
+    body.innerHTML = items.map(i =>
+      `<tr><td>${i.id}</td><td>${i.name}</td><td>${i.description}</td><td>${i.created_at.slice(0,19)}</td>
+       <td><button onclick="deleteItem(${i.id})">Delete</button></td></tr>`
+    ).join('');
+  }
+  async function addItem() {
+    const name = document.getElementById('name').value.trim();
+    const desc = document.getElementById('desc').value.trim();
+    await fetch(`${API}/items`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name, description: desc}) });
+    loadItems();
+  }
+  async function deleteItem(id) {
+    await fetch(`${API}/items/${id}`, { method: 'DELETE' });
+    loadItems();
+  }
+  loadItems();
+</script>
+</body>
+</html>
