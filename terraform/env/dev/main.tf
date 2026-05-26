@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "gcs" {
-    bucket = "p2-gke-3tier-dev-tf-state"
+    bucket = "your-gcp-project-id-tf-state"
     prefix = "p2-gke-3tier/dev"
   }
 }

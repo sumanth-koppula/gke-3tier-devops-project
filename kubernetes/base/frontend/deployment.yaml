@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/frontend:latest
+          image: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/frontend:latest
           ports:
             - containerPort: 80
           resources:

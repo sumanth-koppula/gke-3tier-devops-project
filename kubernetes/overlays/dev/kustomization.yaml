@@ -1,11 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 images:
-- name: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/backend
-  newName: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/backend
+- name: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/backend
+  newName: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/backend
   newTag: b018cb3
-- name: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/frontend
-  newName: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/frontend
+- name: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/frontend
+  newName: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/frontend
   newTag: b018cb3
 patches:
 - patch: |

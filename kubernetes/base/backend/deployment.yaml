@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: us-central1-docker.pkg.dev/p2-gke-3tier-dev/p2-repo/backend:latest
+          image: us-central1-docker.pkg.dev/your-gcp-project-id/p2-repo/backend:latest
           ports:
             - containerPort: 8000
           env:
