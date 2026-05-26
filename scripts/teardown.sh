@@ -13,7 +13,7 @@ echo "==> Deleting Kubernetes resources..."
 kubectl delete namespace p2-app --ignore-not-found=true
 
 echo "==> Destroying Terraform infrastructure..."
-cd terraform/envs/dev
+cd terraform/env/dev
 terraform destroy -var="project_id=${PROJECT_ID}" -auto-approve
 
 echo "Teardown complete."

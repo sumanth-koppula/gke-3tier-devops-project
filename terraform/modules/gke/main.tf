@@ -1,6 +1,7 @@
 resource "google_container_cluster" "primary" {
   name     = var.cluster_name
-  location = var.region
+  deletion_protection = false
+  location = var.zone
 
   remove_default_node_pool = true
   initial_node_count       = 1
@@ -36,7 +37,7 @@ resource "google_container_cluster" "primary" {
 resource "google_container_node_pool" "primary_nodes" {
   name     = "${var.cluster_name}-node-pool"
   cluster  = google_container_cluster.primary.name
-  location = var.region
+  location = var.zone
 
   initial_node_count = var.min_node_count
 
@@ -52,7 +53,7 @@ resource "google_container_node_pool" "primary_nodes" {
 
   node_config {
     machine_type    = var.machine_type
-    disk_size_gb    = 50
+    disk_size_gb    = 30
     disk_type       = "pd-standard"
     service_account = var.node_service_account
 

@@ -8,3 +8,7 @@ variable "cluster_name" {
      default = "p2-gke-cluster" 
      
      }
+variable "zone" {
+     type = string
+      default = "us-central1-a" 
+      }

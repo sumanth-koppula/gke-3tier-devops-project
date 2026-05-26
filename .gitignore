@@ -1,0 +1,62 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+/env/
+
+# Frontend / Node
+node_modules/
+dist/
+build/
+.cache/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+*-key.json
+kubeconfig*
+
+# Terraform local files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Kubernetes secrets
+kubernetes/**/*secret*.yaml
+kubernetes/**/*secret*.yml
+!kubernetes/**/*secret.example.yaml
+!kubernetes/**/*secret.example.yml
+
+# Archives
+*.zip
+*.tar
+*.tar.gz

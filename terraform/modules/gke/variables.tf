@@ -20,3 +20,7 @@ variable "max_node_count"       {
     type = number
      default = 3 
      }
+variable "zone" { 
+    type = string
+     default = "us-central1-a" 
+     }

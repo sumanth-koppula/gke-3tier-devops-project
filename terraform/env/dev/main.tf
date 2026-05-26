@@ -39,6 +39,7 @@ module "gke" {
   subnet_name          = module.vpc.subnet_name
   node_service_account = module.iam.node_service_account_email
   environment          = "dev"
+  zone                 = var.zone
   machine_type         = "e2-standard-2"
   min_node_count       = 1
   max_node_count       = 3
